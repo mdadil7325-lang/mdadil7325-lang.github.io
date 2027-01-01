@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azad Travel Services — Flights, IRCTC Tatkal &amp; Digital Services</title>
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --navy: #0b2d5b;
+      --blue: #1665c1;
+      --orange: #f5821f;
+      --orange-dark: #d4660b;
+      --green: #16a34a;
+      --border: #d5e0ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+    .topbar {
+      background: var(--navy); color: #fff; text-align: center;
+      padding: 8px 14px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.4px;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--orange);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 66px; gap: 12px;
+    }
+    .brand { font-weight: 900; font-size: 1.15rem; color: var(--navy); }
+    .brand span { color: var(--orange); }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.94rem; }
+
+    .btn {
+      display: inline-block; text-decoration: none; border: none; cursor: pointer;
+      font-weight: 800; border-radius: 10px; padding: 11px 18px; text-align: center;
+    }
+    .btn-orange { background: linear-gradient(90deg, var(--orange), #ff9f43); color: #fff; }
+    .btn-navy { background: linear-gradient(90deg, var(--navy), #1e4d8c); color: #fff; }
+    .btn-green { background: linear-gradient(90deg, #15803d, var(--green)); color: #fff; }
+
+    .hero { padding: 34px 0 24px; }
+    .hero-card {
+      background: linear-gradient(160deg, #ffffff 0%, #f4f8fc 100%);
+      border: 3px solid var(--orange);
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 18px 38px rgba(11, 45, 91, 0.12);
+    }
+    .hero-card h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900; color: var(--navy); letter-spacing: 0.5px;
+    }
+    .hero-card h1 span { color: var(--orange); }
+    .tagline { color: var(--muted); font-weight: 600; margin: 6px 0 20px; font-size: 1.02rem; }
+
+    .main-pills { display: grid; gap: 14px; max-width: 680px; margin: 0 auto 22px; }
+    .pill-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: #fff; border: 2px solid var(--border); border-radius: 999px;
+      padding: 10px 16px; text-decoration: none; color: #fff; font-weight: 800;
+    }
+    .pill-label {
+      flex: 1; padding: 11px 18px; border-radius: 999px; text-align: center;
+      font-size: 1.02rem; letter-spacing: 0.3px;
+    }
+    .pill-flight { background: linear-gradient(90deg, var(--orange), #ff9f43); }
+    .pill-train { background: linear-gradient(90deg, var(--navy), #1e4d8c); }
+    .pill-bus { background: linear-gradient(90deg, #1d4ed8, #38bdf8); }
+    .pill-badge { color: var(--navy); font-size: 0.85rem; white-space: nowrap; }
+
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    section { padding: 38px 0; }
+    .section-title {
+      text-align: center; font-size: 1.65rem; font-weight: 900;
+      color: var(--navy); margin-bottom: 6px;
+    }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 22px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .box {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      box-shadow: 0 6px 18px rgba(11, 45, 91, 0.05);
+    }
+    .box.highlight { border: 2px solid var(--orange); }
+    .box h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 6px; }
+    .box p { color: var(--muted); font-size: 0.94rem; }
+    .tag {
+      display: inline-block; background: #fff3e6; color: var(--orange-dark);
+      font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .contact-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+      margin-top: 18px;
+    }
+    .contact-card {
+      border-radius: 16px; padding: 18px; color: #fff; text-decoration: none;
+      display: block; font-weight: 700;
+    }
+    .c-call { background: linear-gradient(135deg, var(--navy), #1e4d8c); }
+    .c-wa { background: linear-gradient(135deg, #15803d, var(--green)); }
+    .c-form { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
+
+    form { display: grid; gap: 11px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font: inherit; background: #fff;
+    }
+    .status { font-size: 0.92rem; color: var(--navy); font-weight: 700; min-height: 20px; }
+
+    footer {
+      background: var(--navy); color: #e2e8f0; text-align: center;
+      padding: 24px 16px; margin-top: 32px; font-size: 0.9rem;
+    }
+    footer a { color: #fde68a; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .pill-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">★ AUTHORIZED TRAVEL &amp; CSC SERVICE CENTER ★</div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">AZAD <span>TRAVEL</span> SERVICES</div>
+      <ul class="nav-links">
+        <li><a href="#main-services">Main Services</a></li>
+        <li><a href="#other-services">Digital &amp; Docs</a></li>
+        <li><a href="#inquiry">Inquiry</a></li>
+      </ul>
+      <a class="btn btn-green" href="https://wa.me/917325063208" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-card">
+        <h1>AZAD <span>TRAVEL</span> SERVICES</h1>
+        <p class="tagline">★ Your Complete Travel &amp; Digital Services Partner ★</p>
+
+        <div id="main-services" class="main-pills">
+          <a class="pill-row" href="#inquiry">
+            <span class="pill-label pill-flight">FLIGHT BOOKING (DOMESTIC &amp; INTL)</span>
+            <span class="pill-badge">Priority</span>
+          </a>
+          <a class="pill-row" href="#inquiry">
+            <span class="pill-label pill-train">TRAIN &amp; IRCTC TATKAL BOOKING</span>
+            <span class="pill-badge">Fast Desk</span>
+          </a>
+          <a class="pill-row" href="#inquiry">
+            <span class="pill-label pill-bus">BUS BOOKING</span>
+            <span class="pill-badge">All Routes</span>
+          </a>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-orange" href="tel:+917325063208">Call: +91 7325063208</a>
+          <a class="btn btn-green" href="https://wa.me/917325063208?text=Namaste%20Azad%20Travel%20Services%2C%20mujhe%20booking%2Fservice%20ke%20liye%20jaankari%20chahiye." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">★ PRIORITY HIGHLIGHTS ★</h2>
+      <p class="section-sub">Sabse zyada demand wali booking services.</p>
+      <div class="grid-2">
+        <div class="box highlight">
+          <span class="tag">HIGHLIGHT #1</span>
+          <h3>IRCTC Tatkal Ticket Booking</h3>
+          <p>AC &amp; Sleeper tatkal slot preparation, route availability check, aur WhatsApp par instant ticket copy.</p>
+        </div>
+        <div class="box highlight">
+          <span class="tag">HIGHLIGHT #2</span>
+          <h3>Flight Booking (Domestic &amp; International)</h3>
+          <p>India aur worldwide routes ke liye best fare options, round-trip, web check-in, aur baggage guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="other-services" class="container">
+      <h2 class="section-title">★ SECONDARY DIGITAL &amp; TRAVEL SERVICES ★</h2>
+      <p class="section-sub">Form filling, ID assistance, aur travel add-ons ek hi jagah.</p>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Form Filling</h3>
+          <p>Exams, jobs, scholarships, aur online portals ke forms bina galti ke.</p>
+        </div>
+        <div class="box">
+          <h3>PAN Card</h3>
+          <p>New PAN application, correction/update requests, aur status support.</p>
+        </div>
+        <div class="box">
+          <h3>Voter ID Service</h3>
+          <p>Naya enrollment, address/details update, aur EPIC guidance.</p>
+        </div>
+        <div class="box">
+          <h3>CSC Services</h3>
+          <p>Digital citizen services, print/scan, aur online application help.</p>
+        </div>
+        <div class="box">
+          <h3>Hotel Booking</h3>
+          <p>Budget se business stays tak verified hotel reservations.</p>
+        </div>
+        <div class="box">
+          <h3>Travel Insurance</h3>
+          <p>Domestic aur international trips ke liye policy guidance.</p>
+        </div>
+        <div class="box">
+          <h3>Birth Certificate</h3>
+          <p>Portal registration guidance, checklist check, aur application support.</p>
+        </div>
+        <div class="box">
+          <h3>Driving Licence</h3>
+          <p>Learner licence, slot booking, renewal, aur verification help.</p>
+        </div>
+        <div class="box">
+          <h3>Bus Booking</h3>
+          <p>Sleeper, AC seater, aur intercity routes ke instant tickets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inquiry" class="container">
+      <h2 class="section-title">Direct Contact &amp; Booking Request</h2>
+      <p class="section-sub">Form submit karne par seedha WhatsApp par message bhejne ka option bhi milega.</p>
+
+      <div class="grid-2">
+        <div class="c-form box">
+          <form id="azadForm">
+            <input type="text" id="name" placeholder="Aapka naam" required />
+            <input type="tel" id="phone" placeholder="Aapka mobile / WhatsApp number" required />
+            <select id="service" required>
+              <option value="">Service chunein</option>
+              <option>IRCTC Tatkal Ticket Booking</option>
+              <option>Domestic Flight Booking</option>
+              <option>International Flight Booking</option>
+              <option>Bus Booking</option>
+              <option>Hotel Booking</option>
+              <option>Travel Insurance</option>
+              <option>Form Filling</option>
+              <option>PAN Card</option>
+              <option>Voter ID Service</option>
+              <option>CSC Services</option>
+              <option>Birth Certificate</option>
+              <option>Driving Licence</option>
+            </select>
+            <input type="text" id="route" placeholder="Route / Details (e.g. DEL to DXB, 12 Jan)" />
+            <button class="btn btn-orange" type="submit">Send Request on WhatsApp</button>
+            <div class="status" id="status"></div>
+          </form>
+        </div>
+
+        <div class="contact-strip" style="margin-top: 0; align-content: start;">
+          <a class="contact-card c-call" href="tel:+917325063208">
+            <div style="font-size: 0.85rem; opacity: 0.9;">Contact No.</div>
+            <div style="font-size: 1.3rem; margin-top: 4px;">+91 7325063208</div>
+          </a>
+          <a class="contact-card c-wa" href="https://wa.me/917325063208" target="_blank" rel="noopener">
+            <div style="font-size: 0.85rem; opacity: 0.9;">WhatsApp No.</div>
+            <div style="font-size: 1.3rem; margin-top: 4px;">+91 7325063208</div>
+          </a>
+          <div class="box" style="grid-column: 1 / -1;">
+            <h3>Quick Link</h3>
+            <p><a href="https://wa.me/917325063208" target="_blank" rel="noopener" style="color: var(--blue); font-weight: 700;">wa.me/917325063208</a></p>
+            <p style="margin-top: 10px; font-size: 0.86rem;">
+              Note: Official IDs &amp; certificates ke liye sirf valid documents aur authorized portal requests hi accept kiye jaate hain.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2027 Azad Travel Services • <a href="https://wa.me/917325063208" target="_blank" rel="noopener">wa.me/917325063208</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("azadForm");
+    const statusEl = document.getElementById("status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value;
+      const route = document.getElementById("route").value.trim();
+
+      const text = encodeURIComponent(
+        `Namaste Azad Travel Services,\nNaam: ${name}\nPhone: ${phone}\nService: ${service}${route ? `\nDetails: ${route}` : ""}`
+      );
+      statusEl.textContent = "WhatsApp chat open ho rahi hai...";
+      window.open(`whatsapp://send?phone=917325063208?text=${text}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
